@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia visual e motivador para organizar os estudos da Camila nas 7 matérias essenciais.">
+  <title>Futuro da Camila — Guia de Estudos</title>
+
+  <!-- === [FONTES] Google Fonts (Exclusivamente Sem Serifa) === -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- === [ÍCONES] Font Awesome CDN === -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- === [ESTILOS] Folha de Estilos Principal === -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+
+  <!-- === [CABEÇALHO] Cabeçalho Dinâmico da SPA === -->
+  <header class="header" id="appHeader">
+    <div class="header__container">
+
+      <!-- --- [Bloco] Identidade Principal (Visível no Hub) --- -->
+      <div class="header__brand" id="headerBrand">
+        <div class="header__logo" aria-hidden="true">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="header__brand-text">
+          <h1 class="header__title">Futuro da Camila</h1>
+        </div>
+      </div>
+
+      <!-- --- [Bloco] Navegação Interna Ativa (Visível nas Views Internas) --- -->
+      <div class="header__active-nav" id="headerActiveNav" hidden>
+        <button type="button" class="header__back-btn" id="btnBackHub" aria-label="Voltar para a tela inicial">
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <span class="header__btn-label">Início</span>
+        </button>
+        <h2 class="header__view-title" id="headerViewTitle">Trilha</h2>
+      </div>
+
+      <!-- --- [Bloco] Ações Globais do Cabeçalho --- -->
+      <div class="header__actions">
+        <nav class="header__desktop-tabs" id="desktopTabs" aria-label="Navegação principal" hidden>
+          <button type="button" class="header__tab-btn" data-route="trilha">
+            <i class="fa-solid fa-route" aria-hidden="true"></i>
+            <span>Trilha</span>
+          </button>
+          <button type="button" class="header__tab-btn" data-route="topicos">
+            <i class="fa-solid fa-shapes" aria-hidden="true"></i>
+            <span>Matérias</span>
+          </button>
+          <button type="button" class="header__tab-btn" data-route="concursos">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <span>Concursos</span>
+          </button>
+        </nav>
+
+        <button type="button" class="header__theme-btn" id="btnToggleTheme" aria-label="Alternar tema claro ou escuro">
+          <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+          <span class="header__btn-label" id="themeLabel">Escuro</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- === [CONTEÚDO PRINCIPAL] Área Dinâmica da SPA === -->
+  <main class="main" id="mainArea">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 0: PORTAL DE ENTRADA (HUB MOTIVACIONAL)                        -->
+    <!-- =================================================================== -->
+    <section class="hub" id="viewHub" aria-labelledby="hubHeading">
+      <div class="hub__hero">
+        <div class="hub__greeting">
+          <div class="hub__avatar-wrap" id="hubAvatarWrap">
+            <img src="avatar.jpeg" alt="Camila" class="hub__avatar" id="hubAvatarImg">
+          </div>
+          <div class="hub__greeting-text">
+            <h2 class="hub__heading" id="hubHeading">Olá, Camila! Vamos avançar hoje?</h2>
+          </div>
+        </div>
+
+        <!-- --- [Bloco] Barra de Progresso Global com Marcos --- -->
+        <div class="hub__progress-card">
+          <div class="hub__progress-header">
+            <span class="hub__progress-title">
+              <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
+              Sua jornada até aqui
+            </span>
+            <span class="hub__progress-value" id="hubProgressText">0% (0 de 0 tópicos)</span>
+          </div>
+          <div class="progress-bar progress-bar--lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hubProgressBar">
+            <div class="progress-bar__fill" id="hubProgressFill"></div>
+          </div>
+          <div class="hub__milestones" aria-hidden="true">
+            <span class="hub__milestone" data-milestone="25">25%</span>
+            <span class="hub__milestone" data-milestone="50">50%</span>
+            <span class="hub__milestone" data-milestone="75">75%</span>
+            <span class="hub__milestone" data-milestone="100">100% 🏆</span>
+          </div>
+        </div>
+
+        <!-- --- [Bloco] Cartão de Ação Imediata (Próximo Passo em 1 Clique) --- -->
+        <div class="next-step-spotlight" id="hubNextStepCard">
+          <div class="next-step-spotlight__info">
+            <div class="next-step-spotlight__eyebrow">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              <span>Próximo passo da fila</span>
+            </div>
+            <div class="next-step-spotlight__badges">
+              <span class="badge badge--subject" id="hubNextSubject">Português</span>
+              <span class="level-pill" id="hubNextLevel">Início</span>
+            </div>
+            <h3 class="next-step-spotlight__title" id="hubNextTitle">Carregando próximo tópico...</h3>
+          </div>
+          <div class="next-step-spotlight__actions">
+            <button type="button" class="btn-cta" id="btnHubStartNext">
+              <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+              <span>Estudar Agora</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- --- [Grid] Cartões Coloridos de Acesso aos Módulos --- -->
+      <div class="hub__grid">
+        <article class="hub-card hub-card--trilha" role="button" tabindex="0" data-target="trilha" aria-label="Abrir Trilha de Estudo">
+          <div class="hub-card__icon hub-card__icon--trilha">
+            <i class="fa-solid fa-route" aria-hidden="true"></i>
+          </div>
+          <div class="hub-card__body">
+            <h3 class="hub-card__title">Trilha de Estudo</h3>
+            <p class="hub-card__text">Do mais simples ao avançado, no seu ritmo.</p>
+          </div>
+          <div class="hub-card__footer">
+            <span class="hub-card__meta" id="hubTrilhaMeta">Fila ordenada</span>
+            <span class="hub-card__cta">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </article>
+
+        <article class="hub-card hub-card--topicos" role="button" tabindex="0" data-target="topicos" aria-label="Abrir As 7 Matérias">
+          <div class="hub-card__icon hub-card__icon--topicos">
+            <i class="fa-solid fa-shapes" aria-hidden="true"></i>
+          </div>
+          <div class="hub-card__body">
+            <h3 class="hub-card__title">As 7 Matérias</h3>
+            <p class="hub-card__text">Lista completa de assuntos por disciplina.</p>
+          </div>
+          <div class="hub-card__footer">
+            <span class="hub-card__meta" id="hubTopicosMeta">7 matérias</span>
+            <span class="hub-card__cta">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </article>
+
+        <article class="hub-card hub-card--concursos" role="button" tabindex="0" data-target="concursos" aria-label="Abrir Concursos no DF">
+          <div class="hub-card__icon hub-card__icon--concursos">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+          </div>
+          <div class="hub-card__body">
+            <h3 class="hub-card__title">Concursos (DF)</h3>
+            <p class="hub-card__text">Provas de nível médio compatíveis.</p>
+          </div>
+          <div class="hub-card__footer">
+            <span class="hub-card__meta">10 editais • 4 autorizados</span>
+            <span class="hub-card__cta">Abrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: TRILHA (FILA SEQUENCIAL COLORIDA E SIMPLIFICADA)            -->
+    <!-- =================================================================== -->
+    <section class="view" id="viewTrilha" hidden aria-labelledby="trilhaHeading">
+      <div class="view__intro">
+        <div class="view__intro-text">
+          <h2 class="view__heading" id="trilhaHeading">Sua Trilha de Estudo</h2>
+        </div>
+      </div>
+
+      <!-- --- [Painel de Progresso] Barra Geral + Gaveta das 7 Matérias --- -->
+      <div class="card progress-dashboard">
+        <div class="progress-dashboard__overall">
+          <div class="progress-dashboard__overall-top">
+            <div>
+              <h3 class="progress-dashboard__title">Progresso Total</h3>
+              <p class="progress-dashboard__caption" id="trilhaOverallCaption">0 de 0 tópicos feitos</p>
+            </div>
+            <div class="progress-dashboard__overall-actions">
+              <span class="progress-dashboard__percentage" id="trilhaOverallPercent">0%</span>
+              <button type="button" class="btn-outline btn-outline--danger" id="btnResetProgress" title="Zerar todo o progresso">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Zerar</span>
+              </button>
+            </div>
+          </div>
+          <div class="progress-bar progress-bar--lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="trilhaOverallBar">
+            <div class="progress-bar__fill" id="trilhaOverallFill"></div>
+          </div>
+        </div>
+
+        <div class="progress-dashboard__toggle-row">
+          <button type="button" class="btn-ghost-expand" id="btnToggleSubjectsProgress" aria-expanded="false" aria-controls="subjectProgressDrawer">
+            <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+            <span>Ver avanço por matéria</span>
+            <i class="fa-solid fa-chevron-down btn-ghost-expand__arrow" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="progress-dashboard__drawer" id="subjectProgressDrawer" hidden>
+          <div class="subject-progress-grid" id="subjectProgressGrid">
+            <!-- Preenchido via JS com as 7 matérias coloridas -->
+          </div>
+        </div>
+      </div>
+
+      <!-- --- [Controles da Trilha] Ritmo e Filtro Visual --- -->
+      <div class="card trilha-controls">
+        <div class="trilha-controls__group">
+          <span class="trilha-controls__label" id="simultaneousLabel">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            Matérias por vez:
+          </span>
+          <div class="segmented-control" id="simultaneousSelector" role="radiogroup" aria-labelledby="simultaneousLabel">
+            <button type="button" class="segmented-control__btn" role="radio" aria-checked="false" aria-label="1 matéria por vez" data-count="1">1</button>
+            <button type="button" class="segmented-control__btn" role="radio" aria-checked="false" aria-label="2 matérias por vez" data-count="2">2</button>
+            <button type="button" class="segmented-control__btn segmented-control__btn--active" role="radio" aria-checked="true" aria-label="3 matérias por vez" data-count="3">3</button>
+            <button type="button" class="segmented-control__btn" role="radio" aria-checked="false" aria-label="4 matérias por vez" data-count="4">4</button>
+            <button type="button" class="segmented-control__btn" role="radio" aria-checked="false" aria-label="5 matérias por vez" data-count="5">5</button>
+          </div>
+        </div>
+
+        <div class="trilha-controls__toggles">
+          <label class="toggle-switch">
+            <input type="checkbox" class="toggle-switch__input" id="toggleHideCompleted">
+            <span class="toggle-switch__slider" aria-hidden="true"></span>
+            <span class="toggle-switch__text">Mostrar só o que falta</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- --- [Banner] Matérias em Foco no Momento --- -->
+      <div class="active-focus-banner" id="activeFocusBanner">
+        <div class="active-focus-banner__header">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <span>Estudando agora:</span>
+        </div>
+        <div class="active-focus-banner__tags" id="activeFocusTags">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- --- [Fila Ordenada] Lista Visual de Passos --- -->
+      <div class="timeline" id="trilhaTimeline">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: MATÉRIAS / TÓPICOS (AS 7 DISCIPLINAS COLORIDAS)             -->
+    <!-- =================================================================== -->
+    <section class="view" id="viewTopicos" hidden aria-labelledby="topicosHeading">
+      <div class="view__intro">
+        <div class="view__intro-text">
+          <h2 class="view__heading" id="topicosHeading">As 7 Matérias</h2>
+        </div>
+      </div>
+
+      <!-- --- [Filtro] Pílulas Coloridas por Matéria --- -->
+      <div class="subject-pills" id="subjectFilterPills" role="group" aria-label="Filtrar por matéria">
+        <!-- Preenchido via JS -->
+      </div>
+
+      <!-- --- [Lista] Acordeões das 7 Matérias --- -->
+      <div class="subjects-container" id="subjectsContainer">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: CONCURSOS (FOCO EXCLUSIVO NAS 7 MATÉRIAS)                   -->
+    <!-- =================================================================== -->
+    <section class="view" id="viewConcursos" hidden aria-labelledby="concursosHeading">
+      <div class="view__intro">
+        <div class="view__intro-text">
+          <div class="view__title-row">
+            <h2 class="view__heading" id="concursosHeading">Concursos no DF</h2>
+            <button type="button" class="btn-help-pill" id="btnConcursosHelp" aria-label="Entender como os dados foram selecionados">
+              <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+              <span>Como funciona?</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- --- [Filtro] Perfil dos Editais --- -->
+        <div class="segmented-control" id="concursosFilter" role="group" aria-label="Filtrar concursos">
+          <button type="button" class="segmented-control__btn segmented-control__btn--active" data-filter="todos">Todos (10)</button>
+          <button type="button" class="segmented-control__btn" data-filter="autorizados">Autorizados (4)</button>
+          <button type="button" class="segmented-control__btn" data-filter="administrativo">Administrativos (7)</button>
+          <button type="button" class="segmented-control__btn" data-filter="bancario">Bancos (3)</button>
+        </div>
+      </div>
+
+      <!-- --- [Painel Visual] Gráfico das 7 Matérias + Indicadores Rápidos --- -->
+      <div class="concursos-analytics">
+        <div class="card concursos-analytics__chart-card">
+          <div class="card__header">
+            <h3 class="card__title">
+              <i class="fa-solid fa-chart-bar" aria-hidden="true"></i>
+              Frequência das 7 Matérias
+            </h3>
+            <span class="badge badge--info">Em 10 editais</span>
+          </div>
+          <div class="concursos-analytics__canvas-wrap">
+            <canvas id="incidenceChart" aria-label="Gráfico de frequência das 7 matérias nos concursos"></canvas>
+          </div>
+        </div>
+
+        <div class="card concursos-analytics__notes-card">
+          <div class="card__header">
+            <h3 class="card__title">
+              <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+              Resumo Rápido
+            </h3>
+          </div>
+          <div class="kpi-stack">
+            <div class="kpi-tile kpi-tile--green">
+              <span class="kpi-tile__number">10/10</span>
+              <span class="kpi-tile__label">Português cai em todas as provas</span>
+            </div>
+            <div class="kpi-tile kpi-tile--blue">
+              <span class="kpi-tile__number">4</span>
+              <span class="kpi-tile__label">Concursos já autorizados (2026/27)</span>
+            </div>
+            <div class="kpi-tile kpi-tile--purple">
+              <span class="kpi-tile__number">100%</span>
+              <span class="kpi-tile__label">Nível médio em Brasília (sem CNH)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- --- [Tabela Desktop] Matriz Limpa Apenas com as 7 Matérias --- -->
+      <div class="card matrix-card">
+        <div class="card__header">
+          <h3 class="card__title">
+            <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+            Mapa das 7 Matérias por Concurso
+          </h3>
+          <div class="matrix-legend" aria-label="Legenda da tabela">
+            <span class="matrix-legend__item">
+              <i class="fa-solid fa-circle-check matrix-table__status--yes" aria-hidden="true"></i> Cai na prova
+            </span>
+            <span class="matrix-legend__item">
+              <i class="fa-solid fa-minus matrix-table__status--no" aria-hidden="true"></i> Não cai
+            </span>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="matrix-table" id="matrixTable">
+            <thead class="matrix-table__head" id="matrixTableHead">
+              <!-- Preenchido via JS -->
+            </thead>
+            <tbody class="matrix-table__body" id="matrixTableBody">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- --- [Cartões Mobile] Lista Visual de Concursos (<= 850px) --- -->
+      <div class="mobile-concursos" id="mobileConcursosList" aria-label="Lista de concursos">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === [NAVEGAÇÃO MOBILE] App-Bar Fixa no Rodapé (<= 850px) === -->
+  <nav class="mobile-nav" id="mobileBottomNav" aria-label="Menu inferior" hidden>
+    <button type="button" class="mobile-nav__item" data-route="trilha">
+      <i class="fa-solid fa-route mobile-nav__icon" aria-hidden="true"></i>
+      <span class="mobile-nav__label">Trilha</span>
+    </button>
+    <button type="button" class="mobile-nav__item" data-route="topicos">
+      <i class="fa-solid fa-shapes mobile-nav__icon" aria-hidden="true"></i>
+      <span class="mobile-nav__label">Matérias</span>
+    </button>
+    <button type="button" class="mobile-nav__item" data-route="concursos">
+      <i class="fa-solid fa-trophy mobile-nav__icon" aria-hidden="true"></i>
+      <span class="mobile-nav__label">Concursos</span>
+    </button>
+  </nav>
+
+  <!-- === [MODAL / BOTTOM SHEET] Guia Rápido do Tópico === -->
+  <div class="modal-backdrop" id="topicModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTopicTitle">
+      <div class="modal__header">
+        <div class="modal__header-meta">
+          <span class="badge badge--subject" id="modalSubjectBadge">Matéria</span>
+          <span class="level-pill" id="modalLevelBadge">Início</span>
+        </div>
+        <button type="button" class="modal__close-btn" id="btnCloseModal" aria-label="Fechar janela">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal__body">
+        <h3 class="modal__title" id="modalTopicTitle">Título do Tópico</h3>
+        <p class="modal__description" id="modalTopicDesc">Resumo simples do conteúdo.</p>
+
+        <div class="modal__subtopics-box">
+          <h4 class="modal__subtopics-heading">
+            <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+            Roteiro do que estudar:
+          </h4>
+          <ul class="modal__subtopics-list" id="modalSubtopicsList">
+            <!-- Preenchido via JS -->
+          </ul>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn-primary modal__action-btn" id="btnModalToggleComplete">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+          <span>Marcar como Estudado</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === [RODAPÉ] Rodapé Leve === -->
+  <footer class="footer" id="appFooter">
+    <div class="footer__container">
+      <p class="footer__text">Futuro da Camila • Progresso salvo automaticamente neste aparelho.</p>
+    </div>
+  </footer>
+
+  <!-- === [BIBLIOTECAS JS] CDNs Externas === -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- === [SCRIPT PRINCIPAL] Lógica da SPA === -->
+  <script src="script.js"></script>
+</body>
+</html>
